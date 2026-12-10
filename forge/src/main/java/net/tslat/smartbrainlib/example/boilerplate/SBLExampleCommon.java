@@ -6,8 +6,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.tslat.smartbrainlib.SBLConstants;
@@ -24,6 +26,9 @@ public final class SBLExampleCommon {
         ENTITY_TYPES.register(busGroup);
 
         EntityAttributeCreationEvent.BUS.addListener(SBLExampleCommon::registerEntityAttributes);
+
+        if (FMLEnvironment.dist == Dist.CLIENT)
+            SBLExampleClient.init(busGroup);
     }
 
     /// Register example entity [Attribute]s

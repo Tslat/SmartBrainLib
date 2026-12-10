@@ -6,7 +6,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -24,6 +26,9 @@ public final class SBLExampleCommon {
         ENTITY_TYPES.register(eventBus);
 
         eventBus.addListener(EntityAttributeCreationEvent.class, SBLExampleCommon::registerEntityAttributes);
+
+        if (FMLEnvironment.getDist() == Dist.CLIENT)
+            SBLExampleClient.init(eventBus);
     }
 
     /// Register example entity [Attribute]s

@@ -1,19 +1,19 @@
 package net.tslat.smartbrainlib.example.boilerplate;
 
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SkeletonRenderer;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.tslat.smartbrainlib.SBLConstants;
 
 /// Client-code boilerplate class for example implementations for `SmartBrainLib`
-@EventBusSubscriber(value = Dist.CLIENT)
 public final class SBLExampleClient {
-	/// Register the renderers for `SmartBrainLib`'s example entities
-	@SubscribeEvent
-	public static void registerEntityRenderers(final EntityRenderersEvent.RegisterRenderers ev) {
-		if (SBLConstants.PLATFORM.isDevEnv())
-			ev.registerEntityRenderer(SBLExampleCommon.SKELETON.get(), SkeletonRenderer::new);
+	public static final DeferredRegister<EntityRendererProvider<?>> ENTITY_RENDERERS = DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, SBLConstants.MOD_ID);
+
+	/// Perform initial setup
+	public static void init(IEventBus eventBus) {
+		ENTITY_RENDERERS.register(eventBus);
+		ENTITY_RENDERERS.register("sbl_skeleton", () -> (EntityRendererProvider)SkeletonRenderer::new);
 	}
 }
